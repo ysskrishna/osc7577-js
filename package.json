@@ -1,0 +1,56 @@
+{
+  "name": "osc7577",
+  "version": "0.1.0",
+  "description": "Program Resume Protocol (OSC 7577) for Node.js CLIs and TUIs: tell the terminal how to bring your program back after a restart.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ysskrishna",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysskrishna/osc7577-js.git"
+  },
+  "keywords": [
+    "osc7577",
+    "osc",
+    "terminal",
+    "escape-sequence",
+    "program-resume",
+    "rex",
+    "tui",
+    "cli",
+    "claude-code",
+    "coding-agent"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "osc7577": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "e2e": "python3 test/pty_e2e.py",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  }
+}
