@@ -4,11 +4,15 @@
   "description": "Program Resume Protocol (OSC 7577) for Node.js CLIs and TUIs: tell the terminal how to bring your program back after a restart.",
   "type": "module",
   "license": "MIT",
-  "author": "ysskrishna",
+  "author": "Y. Siva Sai Krishna",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ysskrishna/osc7577-js.git"
   },
+  "bugs": {
+    "url": "https://github.com/ysskrishna/osc7577-js/issues"
+  },
+  "homepage": "https://github.com/ysskrishna/osc7577-js#readme",
   "keywords": [
     "osc7577",
     "osc",
@@ -22,7 +26,7 @@
     "coding-agent"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "exports": {
     ".": {
@@ -52,5 +56,8 @@
   "devDependencies": {
     "typescript": "^5.9.0",
     "@types/node": "^24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
