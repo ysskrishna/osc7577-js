@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chmodSync, mkdtempSync, mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ReportError, clear, report, resumeArgv, scrubEnv, supported, verify } from "../src/index.ts";
@@ -58,11 +58,12 @@ test("resumeArgv prefers the bin on PATH when it is the running script", () => {
   // npm installs bins as symlinks to the versioned script
   symlinkSync(script, join(bin, "mytool"));
   assert.deepEqual(resumeArgv("mytool", ["--resume", "abc"], { PATH: bin }, script), ["mytool", "--resume", "abc"]);
-  // not on PATH: absolute node + absolute real script
-  assert.deepEqual(resumeArgv("mytool", ["--resume"], { PATH: "" }, script), [process.execPath, script, "--resume"]);
+  // not on PATH: absolute node + absolute real script (tmpdir is itself a symlink on macOS)
+  const realScript = realpathSync(script);
+  assert.deepEqual(resumeArgv("mytool", ["--resume"], { PATH: "" }, script), [process.execPath, realScript, "--resume"]);
   // a different program with the same name on PATH is not trusted
   const other = join(dir, "other");
   mkdirSync(other);
   writeFileSync(join(other, "mytool"), "");
-  assert.deepEqual(resumeArgv("mytool", [], { PATH: other }, script), [process.execPath, script]);
+  assert.deepEqual(resumeArgv("mytool", [], { PATH: other }, script), [process.execPath, realScript]);
 });
