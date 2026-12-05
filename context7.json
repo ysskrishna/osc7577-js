@@ -1,0 +1,38 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/ysskrishna/osc7577-js",
+  "projectTitle": "osc7577",
+  "description": "Zero-dependency TypeScript and Node.js library and CLI for the OSC 7577 Program Resume Protocol: tell the terminal how to bring a CLI, TUI or coding agent back after a restart, with the spec's token hash (mac), a terminal-side verifier and a stable resume command helper.",
+  "excludeFolders": [
+    "archive",
+    "archived",
+    "old",
+    "deprecated",
+    "legacy",
+    "test",
+    "tests",
+    "node_modules",
+    "dist",
+    ".github"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "changelog.md",
+    "LICENSE.md",
+    "license.md",
+    "CODE_OF_CONDUCT.md",
+    "NEWS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "AGENTS.md"
+  ],
+  "rules": [
+    "Install with npm install osc7577 (Node.js 22+, ESM only) and import from osc7577: report, clear, supported, scrubEnv, scrubProcessEnv, resumeArgv, encode, verify.",
+    "report() and clear() do nothing and return false unless the terminal set OSC7577_TOKEN; check supported() first if you need to know.",
+    "The first argv element must be an absolute path or a bare command name, and cwd must be an absolute path; otherwise report() sends a clear and throws ReportError.",
+    "Build argv for a Node CLI with resumeArgv(bin, args) instead of process.argv, whose node binary and versioned script path break after an upgrade.",
+    "Call clear() on a normal quit so the terminal does not resume a program the user closed on purpose.",
+    "Start child processes with env: scrubEnv() (or call scrubProcessEnv() once) so they cannot see the token or report commands in your place.",
+    "Never print or log OSC7577_TOKEN."
+  ]
+}
