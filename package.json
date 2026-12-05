@@ -1,6 +1,6 @@
 {
   "name": "osc7577",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Program Resume Protocol (OSC 7577) for Node.js CLIs and TUIs: tell the terminal how to bring your program back after a restart.",
   "type": "module",
   "license": "MIT",

@@ -4,7 +4,7 @@ All notable changes to `osc7577` are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2026-12-05
+## [1.0.0] - 2026-12-05
 
 First release. Implements the Program Resume Protocol, revision 0.6 (2026-12-01).
 
@@ -18,4 +18,4 @@ First release. Implements the Program Resume Protocol, revision 0.6 (2026-12-01)
 - Windows path rules from revision 0.6: `isAbsolute()`, `isBareCommand()` and a `windows` option on `encode()`, `buildBody()` and `verify()`
 - `osc7577` CLI with `check`, `report`, `clear` and `verify`
 
-[0.1.0]: https://github.com/ysskrishna/osc7577-js/releases/tag/v0.1.0
+[1.0.0]: https://github.com/ysskrishna/osc7577-js/releases/tag/v1.0.0
