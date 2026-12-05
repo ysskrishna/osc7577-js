@@ -3,6 +3,7 @@
 // osc7577 clear                                  forget this shell's record
 // osc7577 check                                  exit 0 when the terminal supports OSC 7577
 // osc7577 verify TOKEN < report                  print a report as JSON (for terminal authors)
+// osc7577 --help                                 print usage
 import { readFileSync } from "node:fs";
 import { ReportError } from "./encode.ts";
 import { clear, report, supported } from "./terminal.ts";
@@ -29,6 +30,11 @@ function main(argv: string[]): number {
   const owner = () => pid ?? process.ppid;
   try {
     switch (cmd) {
+      case "-h":
+      case "--help":
+      case "help":
+        process.stdout.write(USAGE + "\n");
+        return 0;
       case "report": {
         const command = take();
         if (!command.length) break;
