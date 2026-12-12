@@ -46,6 +46,9 @@ jobs:
           tag: ${{ env.RELEASE_TAG }}
           base-branch: main
 
+      - name: Check the released commit is on main
+        uses: ysskrishna/tag-guard@v1
+
       - name: Node quality checks
         uses: ./.github/actions/node-quality
         with:
